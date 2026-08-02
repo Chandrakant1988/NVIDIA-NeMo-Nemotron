@@ -39,7 +39,10 @@ jobs:
       )
       && !cancelled()
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     env:
+      # GITHUB_TOKEN needs PR write access for the gh summary step.
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Result
